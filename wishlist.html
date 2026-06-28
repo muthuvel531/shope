@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | NexusShop</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-store"></i> Nexus
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="about.html">Brand</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="nav-icons">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <i class="fa-solid fa-moon nav-icon" id="themeToggle" title="Toggle Dark Mode"></i>
+                    <a href="login.html" class="nav-icon" title="Account"><i class="fa-regular fa-user"></i></a>
+                    <a href="wishlist.html" class="nav-icon active" title="Wishlist"><i class="fa-regular fa-heart"></i></a>
+                    <a href="cart.html" class="nav-icon" title="Cart">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <div class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="padding-top: 40px; padding-bottom: 20px;">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">My Wishlist</h1>
+            <p style="color: var(--text-light);">Items you've saved for later.</p>
+        </div>
+
+        <div class="container" style="margin-bottom: 80px;">
+            <div class="product-grid" id="wishlistGrid">
+                <!-- Example item in wishlist -->
+                <div class="product-card" data-category="footwear" data-brand="nexus" data-price="189.99">
+                    <div class="product-img-wrapper">
+                        <div class="product-badges">
+                            <span class="badge badge-new">New</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nexus Minimalist Sneaker">
+                        <div class="product-actions">
+                            <button class="action-btn" title="Remove from Wishlist"><i class="fa-solid fa-trash"></i></button>
+                            <a href="product-details.html?id=101" class="action-btn" title="Quick View"><i class="fa-regular fa-eye"></i></a>
+                            <button class="action-btn add-to-cart" data-id="101" data-name="Nexus Minimalist Sneaker" data-price="189.99" data-img="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3"><i class="fa-solid fa-bag-shopping"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-brand">Nexus Originals</span>
+                        <h3 class="product-title"><a href="product-details.html?id=101">Minimalist Sneaker</a></h3>
+                        <div class="product-meta">
+                            <div class="product-price-wrapper">
+                                <span class="product-price">$189.99</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding: 40px 0;">
+                <a href="products.html" class="btn btn-outline">Continue Shopping</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+ 
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

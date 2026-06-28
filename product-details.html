@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Sneaker | NexusShop</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .page-header {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+        
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .breadcrumb a {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        .product-details-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        
+        .product-gallery {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .gallery-thumbnails {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 80px;
+        }
+        
+        .gallery-thumbnails img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition-fast);
+        }
+        
+        .gallery-thumbnails img.active {
+            border-color: var(--primary-color);
+        }
+        
+        .main-image-container {
+            flex-grow: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background-color: var(--bg-alt);
+            position: relative;
+            cursor: zoom-in;
+        }
+        
+        .main-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-details-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-brand {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .product-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .product-price-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .product-price {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .product-rating i {
+            color: #ffb800;
+        }
+        
+        .selection-group {
+            margin-bottom: 30px;
+        }
+        
+        .selection-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        /* Color Selector */
+        .color-selector {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+        
+        .color-option .inner {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .color-option.active {
+            border-color: var(--primary-color);
+        }
+        
+        /* Size Selector */
+        .size-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 10px;
+        }
+        
+        .size-option {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px 0;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+        
+        .size-option:hover {
+            border-color: var(--text-dark);
+        }
+        
+        .size-option.active {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            border-color: var(--primary-color);
+        }
+        
+        .size-option.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        
+        /* Quantity & Add to Cart */
+        .action-row {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            padding: 5px;
+            width: 140px;
+        }
+        
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+        
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            background: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .btn-add-to-cart {
+            flex-grow: 1;
+            font-size: 1.1rem;
+        }
+        
+        /* Description & Specs Tabs */
+        .product-tabs {
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .tab-headers {
+            display: flex;
+            gap: 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .tab-header {
+            padding: 20px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .tab-header.active {
+            color: var(--text-dark);
+        }
+        
+        .tab-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--text-dark);
+            transition: var(--transition);
+        }
+        
+        .tab-header.active::after {
+            width: 100%;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 40px 0;
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 992px) {
+            .product-details-container {
+                grid-template-columns: 1fr;
+            }
+            .product-gallery {
+                flex-direction: column-reverse;
+            }
+            .gallery-thumbnails {
+                flex-direction: row;
+                width: 100%;
+            }
+            .gallery-thumbnails img {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-store"></i> Nexus
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Shop</a></li>
+                    <li><a href="about.html">Brand</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="login.html" class="nav-icon" title="Account"><i class="fa-regular fa-user"></i></a>
+                    <a href="wishlist.html" class="nav-icon" title="Wishlist"><i class="fa-regular fa-heart"></i></a>
+                    <a href="cart.html" class="nav-icon" title="Cart">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> / 
+                    <a href="products.html">Shop</a> / 
+                    <a href="#">Footwear</a> / 
+                    <span>Minimalist Sneaker</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="product-details-container">
+                
+                <!-- Gallery with Zoom -->
+                <div class="product-gallery">
+                    <div class="gallery-thumbnails">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="active" onclick="changeImage(this)">
+                        <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" onclick="changeImage(this)">
+                        <img src="https://images.unsplash.com/photo-1512374382149-233c42b6a83b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" onclick="changeImage(this)">
+                    </div>
+                    
+                    <div class="main-image-container" id="imageContainer" onmousemove="zoomImage(event)" onmouseleave="resetZoom()">
+                        <img id="mainImage" src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minimalist Sneaker">
+                    </div>
+                </div>
+                
+                <!-- Product Info -->
+                <div class="product-details-info">
+                    <div class="product-brand">Nexus Originals</div>
+                    <h1 class="product-title" id="productName">Minimalist Sneaker</h1>
+                    
+                    <div class="product-price-row">
+                        <div class="product-price" id="productPrice">$189.99</div>
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                            <span style="color:var(--text-light); margin-left: 8px;">(128 Reviews)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Color Selection -->
+                    <div class="selection-group">
+                        <div class="selection-header">
+                            <span>Color</span>
+                            <span id="selectedColorName" style="color: var(--text-light);">White</span>
+                        </div>
+                        <div class="color-selector">
+                            <div class="color-option active" onclick="selectColor(this, 'White')">
+                                <div class="inner" style="background-color: #fff;"></div>
+                            </div>
+                            <div class="color-option" onclick="selectColor(this, 'Black')">
+                                <div class="inner" style="background-color: #000;"></div>
+                            </div>
+                            <div class="color-option" onclick="selectColor(this, 'Grey')">
+                                <div class="inner" style="background-color: #808080;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Size Selection -->
+                    <div class="selection-group">
+                        <div class="selection-header">
+                            <span>Size (US)</span>
+                            <a href="#" style="color: var(--text-light); text-decoration: underline; font-weight: 400; font-size: 0.9rem;">Size Guide</a>
+                        </div>
+                        <div class="size-selector">
+                            <div class="size-option" onclick="selectSize(this)">7</div>
+                            <div class="size-option" onclick="selectSize(this)">8</div>
+                            <div class="size-option active" onclick="selectSize(this)">9</div>
+                            <div class="size-option" onclick="selectSize(this)">10</div>
+                            <div class="size-option disabled">11</div>
+                            <div class="size-option" onclick="selectSize(this)">12</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Row -->
+                    <div class="action-row">
+                        <div class="qty-selector">
+                            <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                            <input type="text" id="qtyInput" class="qty-input" value="1" readonly>
+                            <button class="qty-btn" onclick="updateQty(1)">+</button>
+                        </div>
+                        <button class="btn btn-primary btn-add-to-cart" id="detailAddToCart">
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-outline" style="padding: 14px 20px;">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 30px; font-size: 0.95rem; color: var(--text-light); display: flex; flex-direction: column; gap: 15px;">
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <i class="fa-solid fa-truck-fast"></i> Free shipping on orders over $200
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <i class="fa-solid fa-rotate-left"></i> Free 30-day returns
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="product-tabs">
+                <div class="tab-headers">
+                    <div class="tab-header active" onclick="switchTab('desc')">Description</div>
+                    <div class="tab-header" onclick="switchTab('specs')">Specifications</div>
+                    <div class="tab-header" onclick="switchTab('reviews')">Reviews</div>
+                </div>
+                
+                <div id="desc-tab" class="tab-content active">
+                    <p style="max-width: 800px; margin-bottom: 20px;">The Nexus Minimalist Sneaker represents the pinnacle of understated luxury. Crafted from full-grain Italian leather, these sneakers are designed to elevate any outfit while providing exceptional comfort for all-day wear.</p>
+                    <p style="max-width: 800px;">The clean lines and unbranded exterior speak to a confident, modern aesthetic. Inside, a custom-molded EVA footbed provides targeted arch support and shock absorption.</p>
+                </div>
+                
+                <div id="specs-tab" class="tab-content">
+                    <ul style="max-width: 800px; list-style-type: none;">
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-color); display: flex;"><strong style="width: 200px;">Upper Material</strong> <span>Premium Full-Grain Leather</span></li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-color); display: flex;"><strong style="width: 200px;">Lining</strong> <span>Breathable Calfskin</span></li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-color); display: flex;"><strong style="width: 200px;">Sole</strong> <span>Custom Rubber Margom Sole</span></li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-color); display: flex;"><strong style="width: 200px;">Laces</strong> <span>Waxed Cotton</span></li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid var(--border-color); display: flex;"><strong style="width: 200px;">Origin</strong> <span>Handcrafted in Portugal</span></li>
+                    </ul>
+                </div>
+                
+                <div id="reviews-tab" class="tab-content">
+                    <div style="max-width: 800px;">
+                        <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 40px; padding: 30px; background-color: var(--bg-alt); border-radius: var(--radius);">
+                            <div style="font-size: 3rem; font-weight: 700; font-family: var(--font-heading);">4.8</div>
+                            <div>
+                                <div style="color: #ffb800; font-size: 1.2rem; margin-bottom: 5px;">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                </div>
+                                <div>Based on 128 Reviews</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--border-color);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <strong style="color: var(--text-dark);">Alex Morgan</strong>
+                                <span>2 weeks ago</span>
+                            </div>
+                            <div style="color: #ffb800; margin-bottom: 15px; font-size: 0.9rem;">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p>Simply the best white sneakers I've ever owned. The leather is incredibly soft straight out of the box, and they look pristine with both jeans and suits. Worth every penny.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Related Products -->
+            <div style="margin-top: 80px; margin-bottom: 80px;">
+                <h2 style="font-size: 2rem; margin-bottom: 40px;">Complete The Look</h2>
+                <div class="product-grid">
+                    <!-- Related product 1 -->
+                    <div class="product-card" data-category="apparel" data-brand="nexus" data-price="85.00">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nexus Denim Jacket">
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+                                <button class="action-btn add-to-cart" data-id="104" data-name="Nexus Denim Jacket" data-price="85.00" data-img="https://images.unsplash.com/photo-1576566588028-4147f3842f27"><i class="fa-solid fa-bag-shopping"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-brand">Nexus Originals</span>
+                            <h3 class="product-title"><a href="product-details.html?id=104">Classic Denim Jacket</a></h3>
+                            <div class="product-meta">
+                                <span class="product-price">$85.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+  
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Image Gallery
+        function changeImage(element) {
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = element.src;
+            
+            document.querySelectorAll('.gallery-thumbnails img').forEach(img => {
+                img.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+        
+        // Image Zoom
+        function zoomImage(e) {
+            const container = document.getElementById('imageContainer');
+            const img = document.getElementById('mainImage');
+            
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const xPercent = (x / rect.width) * 100;
+            const yPercent = (y / rect.height) * 100;
+            
+            img.style.transformOrigin = `${xPercent}% ${yPercent}%`;
+            img.style.transform = 'scale(2)';
+        }
+        
+        function resetZoom() {
+            const img = document.getElementById('mainImage');
+            img.style.transformOrigin = 'center';
+            img.style.transform = 'scale(1)';
+        }
+        
+        // Size Selection
+        function selectSize(element) {
+            if(element.classList.contains('disabled')) return;
+            
+            document.querySelectorAll('.size-option').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+        
+        // Color Selection
+        function selectColor(element, colorName) {
+            document.querySelectorAll('.color-option').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('selectedColorName').textContent = colorName;
+        }
+        
+        // Quantity Logic
+        function updateQty(change) {
+            const input = document.getElementById('qtyInput');
+            let val = parseInt(input.value) + change;
+            if (val < 1) val = 1;
+            if (val > 10) val = 10;
+            input.value = val;
+        }
+        
+        // Tabs
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-header').forEach(header => {
+                header.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId + '-tab').classList.add('active');
+        }
+        
+        // Add to cart on details page
+        document.getElementById('detailAddToCart').addEventListener('click', () => {
+            const qty = parseInt(document.getElementById('qtyInput').value);
+            const size = document.querySelector('.size-option.active')?.textContent || '9';
+            const color = document.getElementById('selectedColorName').textContent;
+            
+            const name = `${document.getElementById('productName').textContent} - ${color}, Size ${size}`;
+            
+            addToCart({
+                id: "101" + color + size,
+                name: name,
+                price: parseFloat(document.getElementById('productPrice').textContent.replace('$','')),
+                img: document.getElementById('mainImage').src,
+                quantity: qty
+            });
+            
+            const btn = document.getElementById('detailAddToCart');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Added';
+            btn.style.backgroundColor = 'var(--text-dark)';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.backgroundColor = '';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

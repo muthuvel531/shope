@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | NexusShop</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .page-header {
+            background-color: var(--bg-alt);
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 60px 0;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+        }
+        
+        .about-image img {
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .team-card {
+            text-align: center;
+            background-color: var(--bg-alt);
+            padding: 30px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        @media (max-width: 768px) {
+            .about-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-store"></i> NexusShop
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search products..." id="searchInput">
+                        <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <i class="fa-solid fa-moon nav-icon" id="themeToggle" title="Toggle Dark Mode"></i>
+                    <a href="cart.html" class="nav-icon" title="Shopping Cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <div class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>About Us</h1>
+            <p>Our story, mission, and the team behind NexusShop.</p>
+        </div>
+    </div>
+
+    <!-- About Content -->
+    <div class="container">
+        <div class="about-section">
+            <div class="about-text">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">We Provide High Quality Products For You</h2>
+                <p style="color: var(--text-light); margin-bottom: 20px; line-height: 1.8;">
+                    Founded in 2026, NexusShop has grown from a small local store to a global e-commerce leader. 
+                    Our mission is to provide customers with the highest quality products at competitive prices, 
+                    while maintaining an exceptional standard of customer service.
+                </p>
+                <p style="color: var(--text-light); margin-bottom: 30px; line-height: 1.8;">
+                    We partner directly with manufacturers to ensure that every item we sell meets our strict quality standards. 
+                    From the latest tech gadgets to trending fashion, we curate our collection carefully to bring you only the best.
+                </p>
+                <a href="products.html" class="btn btn-primary">Discover Our Products</a>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Our Team">
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission -->
+    <div style="background-color: var(--primary-color); color: white; padding: 80px 0; text-align: center; margin-top: 40px;">
+        <div class="container">
+            <i class="fa-solid fa-quote-left" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+            <h2 style="color: white; font-size: 2rem; max-width: 800px; margin: 0 auto; line-height: 1.5;">
+                "Our mission is to redefine the online shopping experience by offering unparalleled quality, fast delivery, and a user-centric design that makes shopping a joy."
+            </h2>
+        </div>
+    </div>
+
+    <!-- Team -->
+    <div class="container" style="padding: 80px 0;">
+        <div class="section-title">
+            <h2>Meet Our Leadership</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="CEO" class="team-img">
+                <h3>Michael Scott</h3>
+                <p style="color: var(--text-light); margin-bottom: 15px;">CEO & Founder</p>
+                <div class="social-links" style="justify-content: center; margin-top: 0;">
+                    <a href="#" style="width: 30px; height: 30px; font-size: 0.9rem;"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" style="width: 30px; height: 30px; font-size: 0.9rem;"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="CTO" class="team-img">
+                <h3>Sarah Jenkins</h3>
+                <p style="color: var(--text-light); margin-bottom: 15px;">Chief Technology Officer</p>
+                <div class="social-links" style="justify-content: center; margin-top: 0;">
+                    <a href="#" style="width: 30px; height: 30px; font-size: 0.9rem;"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" style="width: 30px; height: 30px; font-size: 0.9rem;"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="CMO" class="team-img">
+                <h3>David Chen</h3>
+                <p style="color: var(--text-light); margin-bottom: 15px;">Chief Marketing Officer</p>
+                <div class="social-links" style="justify-content: center; margin-top: 0;">
+                    <a href="#" style="width: 30px; height: 30px; font-size: 0.9rem;"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" style="width: 30px; height: 30px; font-size: 0.9rem;"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+   
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

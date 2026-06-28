@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Premium | NexusShop</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-store"></i> Nexus
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Shop</a></li>
+                    <li><a href="about.html">Brand</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="nav-icons">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <i class="fa-solid fa-moon nav-icon" id="themeToggle" title="Toggle Dark Mode"></i>
+                    <a href="login.html" class="nav-icon" title="Account"><i class="fa-regular fa-user"></i></a>
+                    <a href="wishlist.html" class="nav-icon" title="Wishlist"><i class="fa-regular fa-heart"></i></a>
+                    <a href="cart.html" class="nav-icon" title="Cart">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <div class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="padding-top: 40px; padding-bottom: 20px;">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">New Arrivals</h1>
+            <p style="color: var(--text-light);">Explore our latest premium collection.</p>
+        </div>
+
+        <div class="container shop-layout">
+            <!-- Sidebar Filters -->
+            <aside class="filter-sidebar">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="font-size: 1.5rem;">Filters</h2>
+                    <button id="clearFiltersBtn" style="background: none; border: none; color: var(--text-light); text-decoration: underline; cursor: pointer;">Clear All</button>
+                </div>
+
+                <!-- Color Filter -->
+                <div class="filter-section">
+                    <h3>Shop by Color <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></h3>
+                    <div class="color-filter-grid" id="colorFilters">
+                        <!-- All option -->
+                        <div class="color-filter-btn active" data-color="all" style="background: linear-gradient(45deg, #f3f4f6, #d1d5db);" title="All Colors"></div>
+                        <div class="color-filter-btn c-black" data-color="black" title="Black"></div>
+                        <div class="color-filter-btn c-white" data-color="white" title="White" style="border-color: #eaeaea;"></div>
+                        <div class="color-filter-btn c-grey" data-color="grey" title="Grey"></div>
+                        <div class="color-filter-btn c-red" data-color="red" title="Red"></div>
+                        <div class="color-filter-btn c-blue" data-color="blue" title="Blue"></div>
+                        <div class="color-filter-btn c-green" data-color="green" title="Green"></div>
+                        <div class="color-filter-btn c-yellow" data-color="yellow" title="Yellow"></div>
+                        <div class="color-filter-btn c-orange" data-color="orange" title="Orange"></div>
+                        <div class="color-filter-btn c-purple" data-color="purple" title="Purple"></div>
+                        <div class="color-filter-btn c-pink" data-color="pink" title="Pink"></div>
+                        <div class="color-filter-btn c-brown" data-color="brown" title="Brown"></div>
+                    </div>
+                </div>
+
+                <!-- Brand Filter -->
+                <div class="filter-section">
+                    <h3>Brand <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></h3>
+                    <div>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="nexus" checked> Nexus Originals
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="elevate"> Elevate
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="aurora"> Aurora Tech
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Category Filter -->
+                <div class="filter-section">
+                    <h3>Category <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></h3>
+                    <div>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="category" value="apparel" checked> Apparel
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="category" value="footwear" checked> Footwear
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="category" value="accessories" checked> Accessories
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Price Range -->
+                <div class="filter-section">
+                    <h3>Price Range <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></h3>
+                    <div>
+                        <label class="filter-checkbox">
+                            <input type="radio" name="price" value="all" checked> Any Price
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="radio" name="price" value="under100"> Under $100
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="radio" name="price" value="100to250"> $100 - $250
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="radio" name="price" value="over250"> Over $250
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-section">
+                    <h3>Rating <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></h3>
+                    <div>
+                        <label class="filter-checkbox">
+                            <input type="radio" name="rating" value="all" checked> Any Rating
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="radio" name="rating" value="4"> <i class="fa-solid fa-star" style="color:#ffb800"></i> 4.0 & Up
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="radio" name="rating" value="3"> <i class="fa-solid fa-star" style="color:#ffb800"></i> 3.0 & Up
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Product Grid -->
+            <div class="shop-main">
+                <div class="shop-toolbar">
+                    <div id="productCountInfo">
+                        Showing <strong id="productCount">8</strong> products
+                    </div>
+                    <div>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="newest">Sort by: Newest</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="popularity">Popularity</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="noProductsMessage" style="display: none; text-align: center; padding: 60px 0;">
+                    <i class="fa-solid fa-box-open" style="font-size: 4rem; color: var(--border-color); margin-bottom: 20px;"></i>
+                    <h2 style="font-size: 1.5rem; margin-bottom: 10px;">No products found</h2>
+                    <p style="color: var(--text-light);">Try adjusting your filters or search term.</p>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    <!-- Products -->
+                    <div class="product-card" data-category="footwear" data-brand="nexus" data-price="189.99" data-color="white" data-rating="4.8">
+                        <div class="product-img-wrapper">
+                            <div class="product-badges">
+                                <span class="badge badge-new">New</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nexus Minimalist Sneaker">
+                            <div class="product-actions">
+                                <button class="action-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                                <a href="product-details.html?id=101" class="action-btn" title="Quick View"><i class="fa-regular fa-eye"></i></a>
+                                <button class="action-btn add-to-cart" data-id="101" data-name="Nexus Minimalist Sneaker" data-price="189.99" data-img="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3" title="Add to Cart"><i class="fa-solid fa-bag-shopping"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-brand">Nexus Originals</span>
+                            <h3 class="product-title"><a href="product-details.html?id=101">Minimalist Sneaker</a></h3>
+                            <div class="color-swatches">
+                                <div class="swatch c-white" title="White"></div>
+                                <div class="swatch c-black" title="Black"></div>
+                            </div>
+                            <div class="product-meta">
+                                <div class="product-price-wrapper">
+                                    <span class="product-price">$189.99</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fa-solid fa-star"></i> 4.8
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="apparel" data-brand="elevate" data-price="120.00" data-color="black" data-rating="4.5">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Elevate Essential Tee">
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+                                <a href="product-details.html?id=102" class="action-btn"><i class="fa-regular fa-eye"></i></a>
+                                <button class="action-btn add-to-cart" data-id="102" data-name="Elevate Essential Tee" data-price="120.00" data-img="https://images.unsplash.com/photo-1618354691373-d851c5c3a990"><i class="fa-solid fa-bag-shopping"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-brand">Elevate</span>
+                            <h3 class="product-title"><a href="product-details.html?id=102">Essential Heavyweight Tee</a></h3>
+                            <div class="color-swatches">
+                                <div class="swatch c-black" title="Black"></div>
+                            </div>
+                            <div class="product-meta">
+                                <div class="product-price-wrapper">
+                                    <span class="product-price">$120.00</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fa-solid fa-star"></i> 4.5
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="accessories" data-brand="aurora" data-price="299.00" data-color="brown" data-rating="4.9">
+                        <div class="product-img-wrapper">
+                            <div class="product-badges">
+                                <span class="badge badge-sale">Sale</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Aurora Leather Tote">
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+                                <a href="product-details.html?id=103" class="action-btn"><i class="fa-regular fa-eye"></i></a>
+                                <button class="action-btn add-to-cart" data-id="103" data-name="Aurora Leather Tote" data-price="299.00" data-img="https://images.unsplash.com/photo-1590874103328-eac38a683ce7"><i class="fa-solid fa-bag-shopping"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-brand">Aurora Tech</span>
+                            <h3 class="product-title"><a href="product-details.html?id=103">Premium Leather Tote</a></h3>
+                            <div class="color-swatches">
+                                <div class="swatch c-brown" title="Brown"></div>
+                                <div class="swatch c-black" title="Black"></div>
+                            </div>
+                            <div class="product-meta">
+                                <div class="product-price-wrapper">
+                                    <span class="product-price sale">$299.00</span>
+                                    <span class="product-old-price">$350.00</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fa-solid fa-star"></i> 4.9
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="apparel" data-brand="nexus" data-price="85.00" data-color="blue" data-rating="4.2">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nexus Denim Jacket">
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+                                <a href="product-details.html?id=104" class="action-btn"><i class="fa-regular fa-eye"></i></a>
+                                <button class="action-btn add-to-cart" data-id="104" data-name="Nexus Denim Jacket" data-price="85.00" data-img="https://images.unsplash.com/photo-1576566588028-4147f3842f27"><i class="fa-solid fa-bag-shopping"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-brand">Nexus Originals</span>
+                            <h3 class="product-title"><a href="product-details.html?id=104">Classic Denim Jacket</a></h3>
+                            <div class="color-swatches">
+                                <div class="swatch c-blue" title="Blue"></div>
+                            </div>
+                            <div class="product-meta">
+                                <div class="product-price-wrapper">
+                                    <span class="product-price">$85.00</span>
+                                </div>
+                                <div class="product-rating">
+                                    <i class="fa-solid fa-star"></i> 4.2
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+   
+
+    <!-- Back to Top -->
+    <button id="backToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/filter.js"></script>
+</body>
+</html>

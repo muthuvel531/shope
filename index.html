@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusShop | Premium E-Commerce</title>
+    <meta name="description" content="Shop the finest premium products at NexusShop.">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-store"></i> Nexus
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="about.html">Brand</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="nav-icons">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <i class="fa-solid fa-moon nav-icon" id="themeToggle" title="Toggle Dark Mode"></i>
+                    <a href="login.html" class="nav-icon" title="Account"><i class="fa-regular fa-user"></i></a>
+                    <a href="wishlist.html" class="nav-icon" title="Wishlist"><i class="fa-regular fa-heart"></i></a>
+                    <a href="cart.html" class="nav-icon" title="Cart">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <div class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Elevate Your Everyday Style.</h1>
+                    <p>Discover our meticulously curated collection of premium essentials designed for the modern lifestyle.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="products.html" class="btn btn-primary">Shop Collection <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="about.html" class="btn btn-outline">Our Story</a>
+                    </div>
+                </div>
+                <div class="hero-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Premium Fashion">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Featured Collections -->
+        <section class="container" style="margin-bottom: 80px;">
+            <div class="section-title fade-in">
+                <h2>Featured Collections</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="fade-in" style="position: relative; border-radius: var(--radius-lg); overflow: hidden; height: 350px;">
+                    <img src="https://images.unsplash.com/photo-1550614000-4b95d466bcbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" style="width: 100%; height: 100%; object-fit: cover;" alt="Men's Collection">
+                    <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white;">
+                        <h3 style="color: white; font-size: 1.5rem; margin-bottom: 10px;">Men's Collection</h3>
+                        <a href="products.html" style="color: white; font-weight: 600; text-decoration: underline;">Shop Now</a>
+                    </div>
+                </div>
+                <div class="fade-in" style="position: relative; border-radius: var(--radius-lg); overflow: hidden; height: 350px;">
+                    <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" style="width: 100%; height: 100%; object-fit: cover;" alt="Women's Collection">
+                    <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white;">
+                        <h3 style="color: white; font-size: 1.5rem; margin-bottom: 10px;">Women's Collection</h3>
+                        <a href="products.html" style="color: white; font-weight: 600; text-decoration: underline;">Shop Now</a>
+                    </div>
+                </div>
+                <div class="fade-in" style="position: relative; border-radius: var(--radius-lg); overflow: hidden; height: 350px;">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" style="width: 100%; height: 100%; object-fit: cover;" alt="Footwear">
+                    <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white;">
+                        <h3 style="color: white; font-size: 1.5rem; margin-bottom: 10px;">Footwear</h3>
+                        <a href="products.html" style="color: white; font-weight: 600; text-decoration: underline;">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Products -->
+        <section class="container" style="margin-bottom: 80px;">
+            <div class="section-title fade-in">
+                <h2>Trending Now</h2>
+                <a href="products.html">View all <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card fade-in" data-category="footwear" data-brand="nexus" data-price="189.99">
+                    <div class="product-img-wrapper">
+                        <div class="product-badges">
+                            <span class="badge badge-new">New Release</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nexus Minimalist Sneaker">
+                        <div class="product-actions">
+                            <button class="action-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <a href="product-details.html?id=101" class="action-btn" title="Quick View"><i class="fa-regular fa-eye"></i></a>
+                            <button class="action-btn add-to-cart" data-id="101" data-name="Nexus Minimalist Sneaker" data-price="189.99" data-img="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3"><i class="fa-solid fa-bag-shopping"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-brand">Nexus Originals</span>
+                        <h3 class="product-title"><a href="product-details.html?id=101">Minimalist Sneaker</a></h3>
+                        <div class="color-swatches">
+                            <div class="swatch c-white" title="White"></div>
+                            <div class="swatch c-black" title="Black"></div>
+                        </div>
+                        <div class="product-meta">
+                            <div class="product-price-wrapper">
+                                <span class="product-price">$189.99</span>
+                            </div>
+                            <div class="product-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card fade-in" data-category="apparel" data-brand="elevate" data-price="120.00">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Elevate Essential Tee">
+                        <div class="product-actions">
+                            <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+                            <a href="product-details.html?id=102" class="action-btn"><i class="fa-regular fa-eye"></i></a>
+                            <button class="action-btn add-to-cart" data-id="102" data-name="Elevate Essential Tee" data-price="120.00" data-img="https://images.unsplash.com/photo-1618354691373-d851c5c3a990"><i class="fa-solid fa-bag-shopping"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-brand">Elevate</span>
+                        <h3 class="product-title"><a href="product-details.html?id=102">Essential Heavyweight Tee</a></h3>
+                        <div class="color-swatches">
+                            <div class="swatch c-black" title="Black"></div>
+                        </div>
+                        <div class="product-meta">
+                            <div class="product-price-wrapper">
+                                <span class="product-price">$120.00</span>
+                            </div>
+                            <div class="product-rating"><i class="fa-solid fa-star"></i> 4.5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Customer Reviews -->
+        <section class="container" style="margin-bottom: 80px;">
+            <div class="section-title fade-in" style="justify-content: center; text-align: center;">
+                <h2>What Our Customers Say</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="fade-in" style="background: var(--bg-alt); padding: 40px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+                    <div style="color: #ffb800; margin-bottom: 15px; font-size: 1.2rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-size: 1.1rem; margin-bottom: 20px;">"The quality of these products is unmatched. The leather on the minimalist sneakers is incredibly soft and durable. Will definitely purchase again."</p>
+                    <div style="font-weight: 600;">- James T.</div>
+                </div>
+                <div class="fade-in" style="background: var(--bg-alt); padding: 40px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+                    <div style="color: #ffb800; margin-bottom: 15px; font-size: 1.2rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-size: 1.1rem; margin-bottom: 20px;">"Fast shipping, premium packaging, and the apparel fits perfectly. Nexus has become my go-to brand for everyday essentials."</p>
+                    <div style="font-weight: 600;">- Sarah M.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="container" style="margin-bottom: 80px;">
+            <div class="fade-in" style="background-color: var(--secondary-color); padding: 80px 40px; border-radius: var(--radius-lg); text-align: center; border: 1px solid var(--border-color);">
+                <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Join the Club</h2>
+                <p style="color: var(--text-light); max-width: 500px; margin: 0 auto 30px;">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');" style="max-width: 500px; margin: 0 auto; display: flex; gap: 10px;">
+                    <input type="email" placeholder="Enter your email address" required style="flex: 1; padding: 15px 20px; border-radius: var(--radius-full); border: 1px solid var(--border-color); background: var(--bg-color); outline: none; font-family: var(--font-body);">
+                    <button type="submit" class="btn btn-primary" style="padding: 15px 30px;">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    
+
+    <!-- Back to Top -->
+    <button id="backToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
